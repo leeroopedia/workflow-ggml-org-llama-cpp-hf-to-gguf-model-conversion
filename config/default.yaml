@@ -1,0 +1,53 @@
+# Default configuration for HF-to-GGUF model conversion
+# Override these values via CLI flags or a custom config file
+
+# --- Model Source ---
+model:
+  # HuggingFace model ID (e.g., "meta-llama/Llama-3.2-1B") or local path
+  source: ""
+  # Download from HuggingFace Hub instead of using a local path
+  remote: false
+
+# --- Conversion Settings ---
+conversion:
+  # Output precision: f32, f16, bf16, q8_0, tq1_0, tq2_0, auto
+  output_type: "f16"
+  # Export only the vocabulary (no weights)
+  vocab_only: false
+  # Extract multimodal projector instead of text model
+  mmproj: false
+  # Force big-endian byte order in the GGUF output
+  big_endian: false
+  # Use a temporary file during writing for crash safety
+  use_temp_file: false
+  # Load all tensors eagerly into memory (slower but uses less peak memory for some models)
+  no_lazy: false
+  # Validate the conversion without writing any files
+  dry_run: false
+
+# --- Output Settings ---
+output:
+  # Explicit output file path (auto-generated from model name if empty)
+  file: ""
+  # Custom model name to embed in GGUF metadata
+  model_name: ""
+  # Split output into multiple files by tensor count
+  split_max_tensors: 0
+  # Split output into multiple files by size (e.g., "4G", "256M")
+  split_max_size: ""
+
+# --- Verification Settings ---
+verification:
+  # Enable logit comparison after conversion
+  enabled: true
+  # Maximum acceptable absolute difference between PyTorch and GGUF logits
+  max_abs_diff: 0.01
+
+# --- Upload Settings ---
+upload:
+  # Enable upload to HuggingFace Hub after conversion
+  enabled: false
+  # Target HuggingFace repository ID (e.g., "username/model-name-GGUF")
+  repo_id: ""
+  # Custom filename for the GGUF file in the repository
+  filename: ""
